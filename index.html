@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbit" aria-hidden="true"></div>
+  <main class="app">
+    <header class="hero">
+      <div class="badge">Task 03 (Alternative)</div>
+      <h1>Tic-Tac-Toe Web Application</h1>
+      <p class="sub">Play head-to-head or challenge the computer. Track wins, streaks, and speed.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="mode-group" role="group" aria-label="Game mode">
+          <button class="pill is-active" data-mode="pvp">Player vs Player</button>
+          <button class="pill" data-mode="cpu">Player vs Computer</button>
+        </div>
+        <div class="toggle">
+          <label class="switch">
+            <input type="checkbox" id="firstMove" />
+            <span class="slider"></span>
+          </label>
+          <span class="toggle-label">Computer starts</span>
+        </div>
+      </div>
+
+      <div class="status" aria-live="polite">
+        <div class="turn">X starts. Make your move.</div>
+        <div class="meta">
+          <span class="chip" id="roundCount">Round 1</span>
+          <span class="chip" id="timer">00:00</span>
+        </div>
+      </div>
+
+      <div class="board" role="grid" aria-label="Tic Tac Toe board">
+        <div class="win-line" id="winLine" aria-hidden="true"></div>
+        <button class="cell" data-index="0" role="gridcell" aria-label="Cell 1"></button>
+        <button class="cell" data-index="1" role="gridcell" aria-label="Cell 2"></button>
+        <button class="cell" data-index="2" role="gridcell" aria-label="Cell 3"></button>
+        <button class="cell" data-index="3" role="gridcell" aria-label="Cell 4"></button>
+        <button class="cell" data-index="4" role="gridcell" aria-label="Cell 5"></button>
+        <button class="cell" data-index="5" role="gridcell" aria-label="Cell 6"></button>
+        <button class="cell" data-index="6" role="gridcell" aria-label="Cell 7"></button>
+        <button class="cell" data-index="7" role="gridcell" aria-label="Cell 8"></button>
+        <button class="cell" data-index="8" role="gridcell" aria-label="Cell 9"></button>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="newRound">New Round</button>
+        <button class="ghost" id="resetAll">Reset All</button>
+      </div>
+    </section>
+
+    <aside class="scoreboard">
+      <div class="score-card">
+        <h2>Scoreboard</h2>
+        <div class="scores">
+          <div class="score">
+            <span class="label">Player X</span>
+            <span class="value" id="scoreX">0</span>
+          </div>
+          <div class="score">
+            <span class="label">Player O</span>
+            <span class="value" id="scoreO">0</span>
+          </div>
+          <div class="score">
+            <span class="label">Draws</span>
+            <span class="value" id="scoreDraw">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-card">
+        <h2>Momentum</h2>
+        <div class="streaks">
+          <div>
+            <span class="label">Current Streak</span>
+            <span class="value" id="streak">-</span>
+          </div>
+          <div>
+            <span class="label">Fastest Win</span>
+            <span class="value" id="fastest">--:--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-card tips">
+        <h2>How to Play</h2>
+        <ul>
+          <li>Tap any square to place your mark.</li>
+          <li>Three in a row wins the round.</li>
+          <li>Toggle computer start to let it open.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
